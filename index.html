@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Zoo</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: darkgreen;
+        }
+
+        #zoo {
+            background-color: lightyellow;
+            padding: 20px;
+            margin: 20px auto;
+            width: 60%;
+            border-radius: 10px;
+        }
+
+        .zone {
+            display: inline-block;
+            background-color: white;
+            padding: 20px;
+            margin: 10px;
+            border: 2px solid green;
+            border-radius: 8px;
+            min-width: 100px;
+        }
+
+        button {
+            background-color: darkgreen;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Zoo</h1>
+
+    <p>Click the button below to open the zoo and add animals to their zones!</p>
+
+    <div id="zoo">
+
+        <span id="zone1" class="zone">Zone 1</span>
+
+        <span id="zone2" class="zone">Zone 2</span>
+
+        <span id="zone3" class="zone">Zone 3</span>
+
+        <p id="total">Total Animals: 0</p>
+
+    </div>
+
+    <button onclick="openZoo()">Open Zoo</button>
+
+    <p id="status"></p>
+
+    <script>
+        function openZoo() {
+
+            // Access each animal zone
+            let zone1 = document.getElementById("zone1");
+            let zone2 = document.getElementById("zone2");
+            let zone3 = document.getElementById("zone3");
+
+            // Add animals to each zone
+            zone1.innerHTML = "Zone 1: Lion";
+            zone2.innerHTML = "Zone 2: Elephant";
+            zone3.innerHTML = "Zone 3: Penguin";
+
+            // Display total number of animals
+            document.getElementById("total").innerHTML =
+                "Total Animals: 3";
+
+            // Change the zoo background colour
+            document.getElementById("zoo").style.backgroundColor = "lightgreen";
+
+            // Get the page title
+            let pageTitle = document.title;
+
+            // Display zoo status
+            document.getElementById("status").innerHTML =
+                pageTitle + " is now open! Welcome!";
+
+        }
+    </script>
+
+</body>
+</html>
